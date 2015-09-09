@@ -2,10 +2,10 @@ Introduction
 
 [Basic Installation](https://github.com/Patroklo/yii2-oauth2-server/wiki/Basic-installation)
 
-Terminology
+[Terminology](https://github.com/Patroklo/yii2-oauth2-server/wiki/Terminology)
 
-Grants
-User grant
+[Grants](https://github.com/Patroklo/yii2-oauth2-server/wiki/Grants)
+[User grant](https://github.com/Patroklo/yii2-oauth2-server/wiki/User-grant)
 Client grant
 
 Yii2 implementation
