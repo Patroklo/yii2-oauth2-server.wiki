@@ -2,7 +2,7 @@
 
 [Basic Installation](https://github.com/Patroklo/yii2-oauth2-server/wiki/Basic-installation)
 
-[Terminology](https://github.com/Patroklo/yii2-oauth2-server/wiki/Terminology)
+[Glossary](https://github.com/Patroklo/yii2-oauth2-server/wiki/Glossary)
 
 [Grants](https://github.com/Patroklo/yii2-oauth2-server/wiki/Grants)
 
