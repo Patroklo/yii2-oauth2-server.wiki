@@ -2,6 +2,8 @@ Introduction
 
 Basic Installation
 
+Terminology
+
 Grants
 User grant
 Client grant
