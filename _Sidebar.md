@@ -1,14 +1,16 @@
-[Introduction](https://github.com/Patroklo/yii2-oauth2-server/wiki/Introduction)
+1. [Introduction](https://github.com/Patroklo/yii2-oauth2-server/wiki/Introduction)
 
-[Basic Installation](https://github.com/Patroklo/yii2-oauth2-server/wiki/Basic-installation)
+2. [Basic Installation](https://github.com/Patroklo/yii2-oauth2-server/wiki/Basic-installation)
 
-[Apache ModRewrite](https://github.com/Patroklo/yii2-oauth2-server/wiki/Apache-ModRewrite)
+3. [Configuration Options] (https://github.com/Patroklo/yii2-oauth2-server/wiki/Configuration-Options)
 
-[Glossary](https://github.com/Patroklo/yii2-oauth2-server/wiki/Glossary)
+4. [Apache ModRewrite](https://github.com/Patroklo/yii2-oauth2-server/wiki/Apache-ModRewrite)
 
-[Grants](https://github.com/Patroklo/yii2-oauth2-server/wiki/Grants)
+5. [Glossary](https://github.com/Patroklo/yii2-oauth2-server/wiki/Glossary)
 
-[User grant](https://github.com/Patroklo/yii2-oauth2-server/wiki/User-grant)
+6. [Grants](https://github.com/Patroklo/yii2-oauth2-server/wiki/Grants)
+
+7. [User grant](https://github.com/Patroklo/yii2-oauth2-server/wiki/User-grant)
 
 Client grant
 
