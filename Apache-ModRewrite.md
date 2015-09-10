@@ -2,7 +2,7 @@
 
 If you are using Apache and you want to use authorization headers for sending login info into the server you will probably see that they are not working at all.
 
-The cause of this problem it's likely to be that many hosts don't allow by default the use of this header and hen you'll have to activate it manually.
+The cause of this problem it's likely to be that many hosts don't allow by default the use of this header and then you'll have to activate it manually.
 
 # How to activate Authorization header in Apache
 
