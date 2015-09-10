@@ -11,12 +11,12 @@ php composer.phar require --prefer-dist filsh/yii2-oauth2-server "*"
 or add
 
 ```
-"filsh/yii2-oauth2-server": "~2.0"
+"filsh/yii2-oauth2-server": "*"
 ```
 
-to the require section of your composer.json.
+Into the require section of your composer.json file.
 
-To use this extension,  simply add the following code in your application configuration:
+To use this extension, you simply have to add the following code in your application configuration:
 
 ```php
     'modules' => [
@@ -26,6 +26,11 @@ To use this extension,  simply add the following code in your application config
             ...
        ]
 ```
+
+* If you have a Basic Yii2 App installation the configuration file should be stored at config/web.php
+* If you have an Advanced Yii2 App installation, the configuration file will depend of which tier you want to adapt as an API server, but should be stored in (frontend|backend|common)/config/main.php file.
+
+
 
 The next step your shold run migration
 
