@@ -14,8 +14,3 @@ Resource Server | The server hosting the protected resources, capable of accepti
 Scope | Are the permissions that will be necessary to access protected objects.
 
 This table has been partially extracted from the [OAuth 2.0 Terminology](http://wiki.scn.sap.com/wiki/display/Security/OAuth+2.0+Terminology)
-
-
-Add 
-
-Grants, Stores and all that crap, lot of things to explain.
