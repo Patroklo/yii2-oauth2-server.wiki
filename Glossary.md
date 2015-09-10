@@ -1,15 +1,5 @@
 Here we will remember briefly some of the terms that we will use in the OAuh2 module documentation.
 
-# Roles
-
-Term |Description    
-------------- |------------- 
-Client | The application that is attempting to get access to the user's account. Needs permission from the user before it can do so.
-Resource Server | It's the API server used to access the user's information.
-Resource Owner | The person who is giving access o some portion of their account.
-
-
-
 Term |Description    
 ------------- |------------- 
 Access Token | Access tokens are credentials used to access protected resources. Usually is a random string. Access tokens represent specific scopes and duration of access, granted by the resource owner, and enforced by the resource server and authorization server.
@@ -22,11 +12,6 @@ Resource | An object which can be protected by OAuth2.
 Resource Owner (User) | The person who is giving access to some portion of their account.
 Resource Server | The server hosting the protected resources, capable of accepting and responding to protected resource requests using access tokens. 
 Scope | Are the permissions that will be necessary to access protected objects.
-
-
-
-
-
 
 This table has been partially extracted from the [OAuth 2.0 Terminology](http://wiki.scn.sap.com/wiki/display/Security/OAuth+2.0+Terminology)
 
