@@ -36,7 +36,7 @@ This is the most basic code necessary to execute the OAuth2 server, it will use 
 
 ## 2.2. Token URL configuration
 
-Since the URL to obtain a Token can be **only accessed via POST request** (the reason for this will be explained later on), it's considered a good practice to define manually a rule in Yii2 Url Manager to filter all the calls to only accept incoming Post requests.
+Since the URL to obtain a Token can **only be accessed via POST request** (the reason for this will be explained later on), it's considered a good practice to define manually a rule in Yii2 Url Manager to filter all the incoming calls to only accept Post requests.
 
 This is an example of how this can be achieved. This excerpt of code can change depending of your server and urlManager configuration.
 
