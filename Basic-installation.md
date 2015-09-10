@@ -69,9 +69,9 @@ From console mode enter into the main directory of your Yii2 installation and wr
 ./yii migrate --migrationPath=@vendor/filsh/yii2-oauth2-server/migrations
 ```
 
-This migration will create a generic OAuth2 database scheme and insert test user credentials ```testclient:testpass``` for ```http://fake/```
+This migration will create a generic OAuth2 database scheme that will be used by the module default stores.
+It will also insert one test Client credentials ```testclient:testpass``` for ```http://fake/```.
 
-add url rule to urlManager
 
 
 
