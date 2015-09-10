@@ -14,5 +14,6 @@ RewriteCond %{HTTP:Authorization} .
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 ```
 
+And that should do the trick. Now you will be able to send Authentication headers into your OAuth2 server.
 
 
