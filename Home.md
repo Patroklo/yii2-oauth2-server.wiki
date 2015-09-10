@@ -3,5 +3,5 @@ This guide will help you through the installation and all possible module config
 # Getting Started
 
 1. [Introduction](https://github.com/Patroklo/yii2-oauth2-server/wiki/Introduction)
-2. [Glossary]((https://github.com/Patroklo/yii2-oauth2-server/wiki/Glossary)
+2. [Glossary](https://github.com/Patroklo/yii2-oauth2-server/wiki/Glossary)
 3. 
