@@ -10,8 +10,6 @@
 
 6. [Grants](https://github.com/Patroklo/yii2-oauth2-server/wiki/Grants)
 
+  6.1. [Authorization Code](https://github.com/Patroklo/yii2-oauth2-server/wiki/Authorization-Code)
+
 7. [User grant](https://github.com/Patroklo/yii2-oauth2-server/wiki/User-grant)
-
-Client grant
-
-Yii2 implementation
