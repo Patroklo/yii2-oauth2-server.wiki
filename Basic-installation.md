@@ -1,5 +1,3 @@
-NOTE : lots of new things here, BUT ONLY FOR BASIC INSTALLATION ONLY. FOR CHANGING BEHAVIORS AND ALL THAT, THE SPECIFIC GRANTS.
-
 # 1. Module installation
 
 The preferred and officially supported way of installing this extension is through [composer](http://getcomposer.org/download/).
