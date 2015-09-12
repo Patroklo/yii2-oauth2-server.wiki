@@ -68,7 +68,7 @@ From console mode enter into the main directory of your Yii2 installation and wr
 ```
 
 This migration will create a generic OAuth2 database scheme that will be used by the module default stores.
-It will also insert one test Client credentials ```testclient:testpass``` for ```http://fake/```.
+It will also insert one test Client credentials ```testclient:testpass``` for ```http://fake/``` url redirection.
 
 
 
