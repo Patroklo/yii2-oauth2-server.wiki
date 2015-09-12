@@ -28,26 +28,27 @@ Determines if the controller should require an exact match on the "redirect_uri"
 
 HTTP Status code that will be shown when redirecting to the defined redirect url while asking for an `Authorization Code` in the Authorization Code Granting.
 
-## `use_crypto_tokens`
-**type:** boolean
-
-**default:** false
-## `store_encrypted_token_string`
-**type:** boolean
-
-**default:** true
 ## `access_lifetime`
 **type:** integer
 
 **default:** 3600
+
+Seconds until the generated token expires its validation.
+
 ## `www_realm`
 **type:** string
 
-**default:** Service,
+**default:** Service
+
+
+
 ## `token_param_name`
 **type:** string
 
-**default:** access_token,
+**default:** access_token
+
+Parameter name defined for the OAuth token authentication while checking for access in the API while sending it via GET method.
+
 ## `token_bearer_header_name`
 **type:** string
 
@@ -76,3 +77,11 @@ HTTP Status code that will be shown when redirecting to the defined redirect url
 **type:** boolean
 
 **default:** false
+## `use_crypto_tokens`
+**type:** boolean
+
+**default:** false
+## `store_encrypted_token_string`
+**type:** boolean
+
+**default:** true
