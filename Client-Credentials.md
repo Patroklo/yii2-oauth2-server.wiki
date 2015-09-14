@@ -15,7 +15,9 @@ This grant it's adecuated for machine-to-machine authentication and should only 
 
 ### Default variables:
 
-* **allow_credentials_in_request_body** By default it's TRUE. Will define if the system will look for credentials in the POST body in addition to the Authorize HTTP Header.
+* **allow_credentials_in_request_body:** By default it's **TRUE**. Will define if the system will look for credentials in the POST body in addition to the Authorize HTTP Header.
+
+* **allow_public_clients:** By default its **TRUE**. Will define if the system lets the use of public clients (clients without a password) in the Token requests.
 
 ### Default parameters:
 
