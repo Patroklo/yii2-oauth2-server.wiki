@@ -55,7 +55,35 @@ To make a token request you must send a POST method call.
 
 `curl https://api.example.com/oauth2/token -d 'grant_type=client_credentials&client_id=testclient&client_secret=testpass'`
 
+A successful token request will return a standard access token:
+
+```json
+{"access_token":"03807cb390319329bdf6c777d4dfae9c0d3b3c35","expires_in":3600,"token_type":"bearer","scope":null}
+```
+
+
 ## Extending the storage behavior
-(how to make a model to change the regular storage)
+
+It's also possible to extend or change the behavior of the library by changing the default storage associated with the grant. This will let you the use of another table than the defined by default, to add more security or extra behavior than checking 
+
+To do so you must create a class implementing the `ClientCredentialsInterface` which has two defined methods:
+
+* **boolean checkClientCredentials($client_id, $client_secret = null):** This method will check if the credentials passed in the POST method call match any client you have set on your system.
+
+* **boolean isPublicClient($client_id):** Determine if the client is a "public" client, and therefore does not require passing credentials for certain grant types.
+
+* **array getClientDetails($client_id):** Will return the data related to the Client Id passed in the parameter.
+
+The array must have this structure:
+
+```php
+return array(
+"redirect_uri" => REDIRECT_URI,      // REQUIRED redirect_uri registered for the client
+"client_id"    => CLIENT_ID,         // OPTIONAL the client id
+"grant_types"  => GRANT_TYPES,       // OPTIONAL an array of restricted grant types
+"user_id"      => USER_ID,           // OPTIONAL the user identifier associated with this client
+"scope"        => SCOPE,             // OPTIONAL the scopes allowed for this client
+);
+```
 
 ## Example request
