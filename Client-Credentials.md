@@ -50,7 +50,7 @@ There are more fields in the table, but they are used by other granting types.
 
 It's also possible to extend or change the behavior of the library by changing the default storage associated with the grant. This will let you the use of another table than the defined by default, to add more security or extra behavior than checking 
 
-To do so you must create a class implementing the `ClientCredentialsInterface` which has two defined methods:
+To do so you must create a class implementing the `ClientCredentialsInterface` which has the defined methods:
 
 * **boolean checkClientCredentials($client_id, $client_secret = null):** This method will check if the credentials passed in the POST method call match any client you have set on your system.
 
