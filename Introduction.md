@@ -29,5 +29,5 @@ Oauth2 decouples the Authorization chores from main resource server and can be h
 2. [SO -Do I Need Outh2](http://stackoverflow.com/questions/25611167/do-i-need-oauth2-for-my-web-apps-api) 
 3. [OAuth2 Simplified](https://aaronparecki.com/articles/2012/07/29/1/oauth2-simplified) 
 4. [OAuth2](http://oauth.net/2/) 
-4. [OAuth2 Implicit Grant](https://msdn.microsoft.com/en-us/library/azure/dn645542.aspx) 
+5. [OAuth2 Implicit Grant](https://msdn.microsoft.com/en-us/library/azure/dn645542.aspx) 
 
