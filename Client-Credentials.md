@@ -13,6 +13,10 @@ This grant it's adecuated for machine-to-machine authentication and should only 
 
 ## Default configuration
 
+### Default variables:
+
+* **allow_credentials_in_request_body** By default it's TRUE. Will define if the system will look for credentials in the POST body in addition to the Authorize HTTP Header.
+
 ### Default parameters:
 
 * **grant_type:** "client_credentials"
@@ -21,11 +25,11 @@ This grant it's adecuated for machine-to-machine authentication and should only 
 
 * **client_secret:** Optional, password only required if client it's not public. 
 
-You can use this parameters in a POST method call or send the "client_id" and "client_secret" in the `authentication header` (if so, please read first the [Apache Modrewrite section](https://github.com/Patroklo/yii2-oauth2-server/wiki/Apache-ModRewrite)).
+You can use this parameters in the body of a POST method call or send the "client_id" and "client_secret" in the `authentication header` (if so, please read first the [Apache Modrewrite section](https://github.com/Patroklo/yii2-oauth2-server/wiki/Apache-ModRewrite)).
 
 ### Default Storage
 
-By default the library will use the main module PDO storage, that will be pointing to the database table `oauth_clients` accessing the following fields:
+By default the library will use the main module PDO storage which will be pointing to the database table `oauth_clients` accessing the following fields:
 
 * **client_id:** (string, required) String credentials that will be used to identify the client.
 
@@ -41,7 +45,7 @@ There are more fields in the table, but they are used by other granting types.
 
 ### Example Token Request
 
-To make a token request you must send a POST method call with he 
+To make a token request you must send a POST method call. In this case we will  
 
 ## Extending the storage behavior
 (how to make a model to change the regular storage)
