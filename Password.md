@@ -85,6 +85,8 @@ return array(
 );
 ```
 
+Since this granting method also uses a client id and client secret, you can also extend the Client default storage in order to change the default functionality of the client credentials. This is covered in he [Client Credentials granting section](https://github.com/Patroklo/yii2-oauth2-server/wiki/Client-Credentials#extending-the-storage-behavior).
+
 Once all this methods are properly defined you will have to change your OAuth2 configuration definition as it follows:
 
 ```php
