@@ -33,7 +33,19 @@ You can use this parameters in the body of a POST method call or send the "clien
 
 ### Default Storage
 
-By default the library will use the main module PDO storage which will be pointing to the database table `oauth_clients` accessing the following fields:
+By default the library will use the main module PDO storage which will be pointing two different database tables:
+
+#### oauth_users
+
+* **username:** (string, required) String that will be used to identify the username.
+
+* **password:** (string, required) String that stores in SHA1 the user's password.
+
+* **first_name:** (string, optional) String that holds the user's first name.
+
+* **last_name:** (string, optional) String that holds the user's last name.
+
+#### oauth_clients
 
 * **client_id:** (string, required) String credentials that will be used to identify the client.
 
