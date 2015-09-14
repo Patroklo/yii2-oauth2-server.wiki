@@ -85,8 +85,6 @@ return array(
 );
 ```
 
-* **string getClientScope($client_id):** Gets the scope associated with this Client. 
-
 Once all this methods are properly defined you will have to change your OAuth2 configuration definition as it follows:
 
 ```php
