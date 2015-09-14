@@ -48,7 +48,7 @@ There are more fields in the table, but they are used by other granting types.
 
 ## Extending the storage behavior
 
-It's also possible to extend or change the behavior of the library by changing the default storage associated with the grant. This will let you the use of another table than the defined by default, to add more security or extra behavior than checking 
+It's also possible to extend or change the behavior of the library by changing the default storage associated with the grant. This will let you the use of another table than the defined by default, to add more security or extra behavior than only checking he client id and secret.
 
 To do so you must create a class implementing the `ClientCredentialsInterface` which has the defined methods:
 
