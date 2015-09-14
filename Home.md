@@ -16,4 +16,4 @@ This guide will help you through the installation and all possible module config
 
   6.1. [Authorization Code](https://github.com/Patroklo/yii2-oauth2-server/wiki/Authorization-Code)
 
-7. [User grant](https://github.com/Patroklo/yii2-oauth2-server/wiki/User-grant)
+  6.3. [User Credentials](https://github.com/Patroklo/yii2-oauth2-server/wiki/User-Credentials)
