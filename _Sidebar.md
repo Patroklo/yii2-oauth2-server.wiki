@@ -12,4 +12,4 @@
 
   6.1. [Authorization Code](https://github.com/Patroklo/yii2-oauth2-server/wiki/Authorization-Code)
 
-  6.3. [User Credentials](https://github.com/Patroklo/yii2-oauth2-server/wiki/User-Credentials)
+  6.3. [Client Credentials](https://github.com/Patroklo/yii2-oauth2-server/wiki/Client-Credentials)
