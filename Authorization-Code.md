@@ -26,7 +26,7 @@ In this grant type, the access token is kept private from the resource owner.
 * **redirect_status_code** (integer) Default _302_, states the HTTP status code to use for redirect responses.
 
 ### Access code request default parameters:
-http://yii.zoltan.es/basic/oauth2/authorize?response_type=code&client_id=testclient&state=123
+
 * **response_type:** _"code"_
 
 * **client_id:** The defined client string id in your system.
