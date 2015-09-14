@@ -68,31 +68,24 @@ There are more fields in the table, but they are used by other granting types.
 
 ## Extending the storage behavior
 
-It's also possible to extend or change the behavior of the library by changing the default storage associated with the grant. This will let you the use of another table than the defined by default, to add more security or extra behavior than checking 
+It's also possible to extend or change the behavior of the library by changing the default storage associated with the grant. This will let you the use of another table than the defined by default, to add more security or extra behavior than checking the client id, secret and the username and password.
 
-To do so you must create a class implementing the `ClientCredentialsInterface` which has the defined methods:
+To do so you must create a class implementing the `UserCredentialsInterface` which has the defined methods:
 
-* **boolean checkClientCredentials($client_id, $client_secret = null):** This method will check if the credentials passed in the POST method call match any client you have set on your system.
+* **boolean checkUserCredentials($client_id, $client_secret = null):** This method will check if the credentials passed in the POST method call match any username and password from your system.
 
-* **boolean isPublicClient($client_id):** Determine if the client is a "public" client, and therefore does not require passing credentials for certain grant types.
-
-* **array getClientDetails($client_id):** Will return the data related to the Client Id passed in the parameter.
+* **array getUserDetails($client_id):** Will return the data related to the username passed in the parameter.
 
   The array must have this structure:
 
 ```php
 return array(
-"redirect_uri" => REDIRECT_URI,      // REQUIRED redirect_uri registered for the client
-"client_id"    => CLIENT_ID,         // OPTIONAL the client id
-"grant_types"  => GRANT_TYPES,       // OPTIONAL an array of restricted grant types
-"user_id"      => USER_ID,           // OPTIONAL the user identifier associated with this client
-"scope"        => SCOPE,             // OPTIONAL the scopes allowed for this client
+"user_id"  => USER_ID,    // REQUIRED user_id to be stored with the authorization code or access token
+"scope"    => SCOPE       // OPTIONAL space-separated list of restricted scopes
 );
 ```
 
 * **string getClientScope($client_id):** Gets the scope associated with this Client. 
-
-* **boolean checkRestrictedGrantType($client_id, $grant_type):** Checks if the selected granting type (in this case `client_credentials`) it's supported by this client identifier.
 
 Once all this methods are properly defined you will have to change your OAuth2 configuration definition as it follows:
 
@@ -100,7 +93,7 @@ Once all this methods are properly defined you will have to change your OAuth2 c
         'oauth2' => [
             'class' => 'filsh\yii2\oauth2server\Module',
             'storageMap' => [
-                'client_credentials' =>  '\app\models\MyClientStorage',
+                'user_credentials' =>  '\app\models\MyUserStorage',
             ],
         ]
 ```
@@ -113,14 +106,14 @@ To make a token request you must send a POST method call.
 
 #### Using HTTP Authentication
 
-`curl -u testclient:testpass https://api.example.com/token -d 'grant_type=client_credentials`
+`curl -u testclient:testpass https://api.example.com/token -d 'grant_type=password&username=user1&password=pass1'`
 
 #### Using POST BODY
 
-`curl https://api.example.com/oauth2/token -d 'grant_type=client_credentials&client_id=testclient&client_secret=testpass'`
+`curl https://api.example.com/oauth2/token -d 'grant_type=password&username=user1&password=pass1&client_id=testclient&client_secret=testpass'`
 
 A successful token request will return a standard access token:
 
 ```json
-{"access_token":"03807cb390319329bdf6c777d4dfae9c0d3b3c35","expires_in":3600,"token_type":"bearer","scope":null}
+{"access_token":"cf6404bc148f3682bd807fd13bc5da78d7a8a8c1","expires_in":3600,"token_type":"Bearer","scope":null,"refresh_token":"45bd27d720cdac232457e694b7348bbe67c4e00f"}
 ```
