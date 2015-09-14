@@ -43,24 +43,6 @@ By default the library will use the main module PDO storage which will be pointi
 
 There are more fields in the table, but they are used by other granting types.
 
-### Example Token Request
-
-To make a token request you must send a POST method call.
-
-#### Using HTTP Authentication
-
-`curl -u testclient:testpass https://api.example.com/token -d 'grant_type=client_credentials`
-
-#### Using POST BODY
-
-`curl https://api.example.com/oauth2/token -d 'grant_type=client_credentials&client_id=testclient&client_secret=testpass'`
-
-A successful token request will return a standard access token:
-
-```json
-{"access_token":"03807cb390319329bdf6c777d4dfae9c0d3b3c35","expires_in":3600,"token_type":"bearer","scope":null}
-```
-
 
 ## Extending the storage behavior
 
@@ -86,4 +68,20 @@ return array(
 );
 ```
 
-## Example request
+### Example Token Request
+
+To make a token request you must send a POST method call.
+
+#### Using HTTP Authentication
+
+`curl -u testclient:testpass https://api.example.com/token -d 'grant_type=client_credentials`
+
+#### Using POST BODY
+
+`curl https://api.example.com/oauth2/token -d 'grant_type=client_credentials&client_id=testclient&client_secret=testpass'`
+
+A successful token request will return a standard access token:
+
+```json
+{"access_token":"03807cb390319329bdf6c777d4dfae9c0d3b3c35","expires_in":3600,"token_type":"bearer","scope":null}
+```
