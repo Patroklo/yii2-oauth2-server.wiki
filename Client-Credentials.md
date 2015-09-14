@@ -56,7 +56,7 @@ To do so you must create a class implementing the `ClientCredentialsInterface` w
 
 * **array getClientDetails($client_id):** Will return the data related to the Client Id passed in the parameter.
 
-The array must have this structure:
+  The array must have this structure:
 
 ```php
 return array(
@@ -67,6 +67,23 @@ return array(
 "scope"        => SCOPE,             // OPTIONAL the scopes allowed for this client
 );
 ```
+
+* **string getClientScope($client_id):** Gets the scope associated with this Client. 
+
+* **boolean checkRestrictedGrantType($client_id, $grant_type):** Checks if the selected granting type (in this case `client_credentials`) it's supported by this client identifier.
+
+Once all this methods are properly defined you will have to change your OAuth2 configuration definition as it follows:
+
+```php
+        'oauth2' => [
+            'class' => 'filsh\yii2\oauth2server\Module',
+            'storageMap' => [
+                'client_credentials' =>  '\app\models\MyClientStorage',
+            ],
+        ]
+```
+
+Remember that you can have more than one storage map defined at the same time, one for each grant type, so you can have more than one entry in the `storageMap` array.
 
 ### Example Token Request
 
