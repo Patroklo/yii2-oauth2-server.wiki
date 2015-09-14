@@ -11,5 +11,5 @@
 6. [Grants](https://github.com/Patroklo/yii2-oauth2-server/wiki/Grants)
 
   6.1. [Authorization Code](https://github.com/Patroklo/yii2-oauth2-server/wiki/Authorization-Code)
-
-  6.3. [Client Credentials](https://github.com/Patroklo/yii2-oauth2-server/wiki/Client-Credentials)
+  6.3. [Password](https://github.com/Patroklo/yii2-oauth2-server/wiki/Password)
+  6.4. [Client Credentials](https://github.com/Patroklo/yii2-oauth2-server/wiki/Client-Credentials)
