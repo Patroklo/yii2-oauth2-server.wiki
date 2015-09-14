@@ -25,15 +25,17 @@ In this grant type, the access token is kept private from the resource owner.
 
 * **redirect_status_code** (integer) Default _302_, states the HTTP status code to use for redirect responses.
 
-### Access code call default parameters:
+### Access code request default parameters:
 http://yii.zoltan.es/basic/oauth2/authorize?response_type=code&client_id=testclient&state=123
 * **response_type:** _"code"_
 
 * **client_id:** The defined client string id in your system.
 
-* **state:** Optional, password only required if client it's not public. 
+* **state:** Optional.
 
-You can use this parameters in the body of a POST method call or send the "client_id" and "client_secret" in the `authentication header` (if so, please read first the [Apache Modrewrite section](https://github.com/Patroklo/yii2-oauth2-server/wiki/Apache-ModRewrite)).
+* **redirect_uri** Optional.
+
+You will have to use this parameters in a GET method call.
 
 ### Default Storage
 
