@@ -1,7 +1,7 @@
 ### ABOUT THIS MODULE
 This is Yii2 [Module](http://www.yiiframework.com/doc-2.0/guide-structure-modules.html) lets you use OAuth2 inside your projects trivially. You can configure an OAuth2 server to add security and protection to your API with any of the access grants defined by OAuth2 standard or the request of a token refreshment.
 
-The mpdule supports the following grants:
+The module supports the following grants:
 
 * Authorization code grant.
 * Implicit grant.
