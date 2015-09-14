@@ -31,11 +31,15 @@ This grant should be used by apps or clients created by the service itself, for 
 
 You can use this parameters in the body of a POST method call or send the "client_id" and "client_secret" in the `authentication header` (if so, please read first the [Apache Modrewrite section](https://github.com/Patroklo/yii2-oauth2-server/wiki/Apache-ModRewrite)).
 
+As you can see, in this grant type, even having an username and password, keep in mind that it's necessary to also pass the client id and secret in the Token request.
+
 ### Default Storage
 
 By default the library will use the main module PDO storage which will be pointing two different database tables:
 
 #### oauth_users
+
+This table will hold the username and password credentials used by the Token requests.
 
 * **username:** (string, required) String that will be used to identify the username.
 
@@ -46,6 +50,8 @@ By default the library will use the main module PDO storage which will be pointi
 * **last_name:** (string, optional) String that holds the user's last name.
 
 #### oauth_clients
+
+This table will store the client and client secret credentials needed in the Token requests.
 
 * **client_id:** (string, required) String credentials that will be used to identify the client.
 
