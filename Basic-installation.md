@@ -30,7 +30,7 @@ To be able to use this extension, you simply have to add the following code in y
        ]
 ```
 
-This is the most basic code necessary to execute the OAuth2 server, it will use the generic configuration for every Token grant type, storage and access permission.
+This is the minimum code necessary to execute the OAuth2 server; it will use the default configuration for every Token grant type, storage and access permission.
 
 ## 2.2. Token URL configuration
 
