@@ -19,7 +19,7 @@ This grant it's adecuated for machine-to-machine authentication and should only 
 
 ### Default parameters:
 
-* **grant_type:** "client_credentials"
+* **grant_type:** _"client_credentials"_
 
 * **client_id:** The defined client string id in your system.
 
@@ -45,7 +45,15 @@ There are more fields in the table, but they are used by other granting types.
 
 ### Example Token Request
 
-To make a token request you must send a POST method call. In this case we will  
+To make a token request you must send a POST method call.
+
+#### Using HTTP Authentication
+
+`curl -u testclient:testpass https://api.example.com/token -d 'grant_type=client_credentials`
+
+#### Using POST BODY
+
+`curl https://api.example.com/oauth2/token -d 'grant_type=client_credentials&client_id=testclient&client_secret=testpass'`
 
 ## Extending the storage behavior
 (how to make a model to change the regular storage)
