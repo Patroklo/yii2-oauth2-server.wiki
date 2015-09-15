@@ -24,7 +24,6 @@ This table has been partially extracted from the [OAuth 2.0 Terminology](http://
 * [OAuth2 Simplified](https://aaronparecki.com/articles/2012/07/29/1/oauth2-simplified) from Aaron Parecki
 * [OAuth bible](http://oauthbible.com/) from MashApe
 * [A guide to OAuth2 grants](http://alexbilbie.com/2013/02/a-guide-to-oauth-2-grants/) from Alex Bilbie
-* [IETF Specs](http://tools.ietf.org/html/rfc6749)
 * [SO -Do I Need Outh2](http://stackoverflow.com/questions/25611167/do-i-need-oauth2-for-my-web-apps-api) 
 * [OAuth2 Simplified](https://aaronparecki.com/articles/2012/07/29/1/oauth2-simplified) 
 * [OAuth2](http://oauth.net/2/) 
