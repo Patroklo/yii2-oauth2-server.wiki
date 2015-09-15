@@ -73,52 +73,66 @@ This step is he same to the rest of granting types.
 
 You can use this parameters in the body of a POST method call or send the "client_id" and "client_secret" in the `authentication header` (if so, please read first the [Apache Modrewrite section](https://github.com/Patroklo/yii2-oauth2-server/wiki/Apache-ModRewrite)).
 
-
-
 ### Default Storage
 
-By default the library will use the main module PDO storage which will be pointing to the database table `oauth_clients` accessing the following fields:
+By default the library will use the main module PDO storage which will be pointing two different database tables:
+
+#### oauth_authorization_codes
+
+This table will hold the authorization codes dispatched in the authorization code request step until they are used by the client in the access token request step.
+
+* **authorization_code:** (string, required) String that holds the authorization code.
+
+* **client_id:** (string, required) Client that has this authorization code assigned.
+
+* **user_id:** (integer, optional) User id linked to the Client id.
+
+* **expires:** (date time, required) Time in which the authorization code will expire and will be rendered unusable.
+
+* **scope** (string, optional) Scope defined for this authorization code, will be returned in the authorization token request process.
+
+#### oauth_clients
+
+This table will store the client and client secret credentials needed in the Token requests.
 
 * **client_id:** (string, required) String credentials that will be used to identify the client.
 
 * **client_secret** (string, optional) Field that, if not null, will mark that client as a "non public" and make its use as required. This serves as a password field to improve the security access for specific tasks in the resource servers, like CRUD or accessing vital information.
 
-* **grant_types** (string, required) Granting types that the system will allow for that client separated by the space char. **Must have the client_credentials string if you want to be able to use this granting type for this client.**
+* **redirect_uri** (string, optional) Will be used to check the `redirect_uri` parameter passed in the Access code request step or to redirect to this URL in case it's not null and no parameter has been passed.
+
+* **grant_types** (string, required) Granting types that the system will allow for that client separated by the space char. **Must have the authorization_code string if you want to be able to use this granting type for this client.**
 
 * **scope** (string, optional) Scopes in which the client will have access in the resource servers. There can be several defined at the same time, each of one must be separated by the space char.
 
 * **user_id** (integer, optional) Id linked to the user id of your system (in case you have a defined user management application). This way it's a simple task to link Clients with their respective users.
 
-There are more fields in the table, but they are used by other granting types.
-
 
 ## Extending the storage behavior
 
-It's also possible to extend or change the behavior of the library by changing the default storage associated with the grant. This will let you the use of another table than the defined by default, to add more security or extra behavior than only checking he client id and secret.
+It's also possible to extend or change the behavior of the library by changing the default storage associated with the grant. This will let you the use of another table than the defined by default, to add more security or extra behavior.
 
-To do so you must create a class implementing the `ClientCredentialsInterface` which has the defined methods:
+To do so you must create a class implementing the `AuthorizationCodeInterface` which has the defined methods:
 
-* **boolean checkClientCredentials($client_id, $client_secret = null):** This method will check if the credentials passed in the POST method call match any client you have set on your system.
+* **RESPONSE_TYPE_CODE** Set as _code_, it's the response type that the authorization code request step will accept to make the access code.
 
-* **boolean isPublicClient($client_id):** Determine if the client is a "public" client, and therefore does not require passing credentials for certain grant types.
-
-* **array getClientDetails($client_id):** Will return the data related to the Client Id passed in the parameter.
-
-  The array must have this structure:
+* **array getAuthorizationCode($code):** This method will check if the access code passed as parameter still has not expired and will return the data associated with it.
 
 ```php
 return array(
-"redirect_uri" => REDIRECT_URI,      // REQUIRED redirect_uri registered for the client
-"client_id"    => CLIENT_ID,         // OPTIONAL the client id
-"grant_types"  => GRANT_TYPES,       // OPTIONAL an array of restricted grant types
-"user_id"      => USER_ID,           // OPTIONAL the user identifier associated with this client
-"scope"        => SCOPE,             // OPTIONAL the scopes allowed for this client
+    "client_id"    => CLIENT_ID,      // REQUIRED Stored client identifier
+    "user_id"      => USER_ID,        // REQUIRED Stored user identifier
+    "expires"      => EXPIRES,        // REQUIRED Stored expiration in unix timestamp
+    "redirect_uri" => REDIRECT_URI,   // REQUIRED Stored redirect URI
+    "scope"        => SCOPE,          // OPTIONAL Stored scope values in space-separated string
 );
 ```
 
-* **string getClientScope($client_id):** Gets the scope associated with this Client. 
 
-* **boolean checkRestrictedGrantType($client_id, $grant_type):** Checks if the selected granting type (in this case `client_credentials`) it's supported by this client identifier.
+* **void setAuthorizationCode($code, $client_id, $user_id, $redirect_uri, $expires, $scope = null):** Take the provided authorization code values and store them somewhere. This function should be the storage counterpart to getAuthCode().
+
+* **array expireAuthorizationCode($code):** Once the authorization code is used, must be dealt with (expired, deleted, whatever, but should not be possible to reuse it).
+
 
 Once all this methods are properly defined you will have to change your OAuth2 configuration definition as it follows:
 
@@ -126,12 +140,19 @@ Once all this methods are properly defined you will have to change your OAuth2 c
         'oauth2' => [
             'class' => 'filsh\yii2\oauth2server\Module',
             'storageMap' => [
-                'client_credentials' =>  '\app\models\MyClientStorage',
+                'authorization_code' =>  '\app\models\MyAuthorizationCodeStorage',
             ],
         ]
 ```
 
 Remember that you can have more than one storage map defined at the same time, one for each grant type, so you can have more than one entry in the `storageMap` array.
+
+### Example Authorizacion Code Request
+
+This should be a GET method call.
+
+`https://api.example.com/authorize?response_type=code&client_id=testclient&redirect_uri=https://myredirecturi.com/cb`
+
 
 ### Example Token Request
 
@@ -139,14 +160,14 @@ To make a token request you must send a POST method call.
 
 #### Using HTTP Authentication
 
-`curl -u testclient:testpass https://api.example.com/token -d 'grant_type=client_credentials`
+`curl -u testclient:testpass https://api.example.com/token -d 'grant_type=authorization_code&code=7cc8567f57a22f9751964ed38a64fb3f84a66f89`
 
 #### Using POST BODY
 
-`curl https://api.example.com/oauth2/token -d 'grant_type=client_credentials&client_id=testclient&client_secret=testpass'`
+`curl https://api.example.com/oauth2/token -d 'grant_type=authorization_code&code=7cc8567f57a22f9751964ed38a64fb3f84a66f89&client_id=testclient&client_secret=testpass'`
 
 A successful token request will return a standard access token:
 
 ```json
-{"access_token":"03807cb390319329bdf6c777d4dfae9c0d3b3c35","expires_in":3600,"token_type":"bearer","scope":null}
+{"access_token":"9fe0927a228f84317d3d21c42ded61cffce86fc4","expires_in":3600,"token_type":"Bearer","scope":"scope_name","refresh_token":"0d464e5e28c6a918319a45fc8a6c51e1794e084c"}
 ```
