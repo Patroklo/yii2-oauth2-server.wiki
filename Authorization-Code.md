@@ -13,29 +13,67 @@ In this grant type, the access token is kept private from the resource owner.
 * Mobile applications
 * Websites
 
+
+## Authorization code flow
+
+The Authorization code has a different flow than the rest of the grant types defined in the standard (except the Implicit grant type that it's a version of this type). 
+
+While all work making requests directly to the access token handler, the Authorization code grant type will use an additional 3rd party that will store the access credentials while calling to the OAuth2 server for, first, an Authorization request, and then, with this authorization request code, for an Authorization Token.
+
+(PUT HERE THE IMAGE)
+
+For more information about how Authorization code flow works, please refer to the [Glossary](https://github.com/Patroklo/yii2-oauth2-server/wiki/Glossary)
+
 ## Default configuration
 
-### Default variables:
+### Default variables
 
 * **enforce_state** (boolean) Default TRUE, defines if the module should require the "state" parameter in the call for a code authorization.
 
 * **enforce_redirect** (boolean) Default FALSE, enforces the use of the redirect_uri parameter.
 
-* **require_exact_redirect_ur** (boolean) Default TRUE, defines if the module should require an exact match on the "redirect_uri" parameter.
+* **require_exact_redirect_uri** (boolean) Default TRUE, defines if the module should require an exact match on the "redirect_uri" parameter.
 
 * **redirect_status_code** (integer) Default _302_, states the HTTP status code to use for redirect responses.
 
-### Access code request default parameters:
+* **access_lifetime** (integer) Lifetime in seconds of the Access code generated in the access code request step. 
+
+### Step 1. Access code request default parameters
+
+This are the required parameters that can be sent into the access code request step of your OAuth2 server.
+
+This step will return an Access Code that the client will hold in order to get in the near future an Access Token that will grant 
 
 * **response_type:** _"code"_
 
-* **client_id:** The defined client string id in your system.
+* **client_id:** A valid client string id in your system. Will load all the data related to him.
 
-* **state:** Optional.
+* **state:** Optional. May be sent to improve security of the credentials sent into he system. [State Security](http://www.thread-safe.com/2014/05/the-correct-use-of-state-parameter-in.html)
 
-* **redirect_uri** Optional.
+* **redirect_uri** Optional. A URI that will redirect the system after the access code request. Remember that if the client has a redirect_uri defined in the system, both will be compared and, if they are different, the system will throw an exception.
 
-You will have to use this parameters in a GET method call.
+* **scope** Optional. Checks if the client_id passed has assigned the scope passed in this parameter.
+
+You will have to receive this parameters in a GET method call.
+
+### Step 2. Access token request default parameters
+
+This are the required parameters that the client that holds the Access code should send to your OAuth2 Access Token dispatcher.
+
+This step is he same to the rest of granting types.
+
+* **grant_type** _"authorization_code"_
+
+* **code** The access code sent in the previous step.
+
+* **client_id** The defined client string id in your system.
+
+* **client_secret** Optional, password only required if client it's not public. 
+
+
+You can use this parameters in the body of a POST method call or send the "client_id" and "client_secret" in the `authentication header` (if so, please read first the [Apache Modrewrite section](https://github.com/Patroklo/yii2-oauth2-server/wiki/Apache-ModRewrite)).
+
+
 
 ### Default Storage
 
