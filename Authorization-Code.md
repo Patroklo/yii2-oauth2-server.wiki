@@ -20,7 +20,7 @@ The Authorization code has a different flow than the rest of the grant types def
 
 While all work making requests directly to the access token handler, the Authorization code grant type will use an additional 3rd party that will store the access credentials while calling to the OAuth2 server for, first, an Authorization request, and then, with this authorization request code, for an Authorization Token.
 
-(PUT HERE THE IMAGE)
+![alt tag](http://i.imgur.com/2EgxOQp.png)
 
 For more information about how Authorization code flow works, please refer to the [Glossary](https://github.com/Patroklo/yii2-oauth2-server/wiki/Glossary)
 
