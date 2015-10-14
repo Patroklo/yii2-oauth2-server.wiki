@@ -112,6 +112,17 @@ To make a token request you must send a POST method call.
 
 `curl https://api.example.com/oauth2/token -d 'grant_type=password&username=user1&password=pass1&client_id=testclient&client_secret=testpass'`
 
+Or you can pass the body as Json (remember to send `Content-Type:application/json` header) to POST request to `https://api.example.com/oauth2/token` as follows
+```javascript
+{
+    grant_type":"password",
+    "username":"admin@api.loc",
+    "password":"123123123",
+    "client_id":"testclient",
+    "client_secret":"testpass"
+}
+```
+
 A successful token request will return a standard access token:
 
 ```json
