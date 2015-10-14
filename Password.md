@@ -115,7 +115,7 @@ To make a token request you must send a POST method call.
 Or you can pass the body as Json (remember to send `Content-Type:application/json` header) to POST request to `https://api.example.com/oauth2/token` as follows
 ```json
 {
-    grant_type":"password",
+    "grant_type":"password",
     "username":"admin@api.loc",
     "password":"123123123",
     "client_id":"testclient",
