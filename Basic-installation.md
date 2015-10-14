@@ -1,11 +1,14 @@
 # 1. Module installation
 
 The preferred and officially supported way of installing this extension is through [composer](http://getcomposer.org/download/).
-
-Either run
+First install Composer asset plugin with command
+```
+composer global require "fxp/composer-asset-plugin:~1.0.3"
+```
+Then either run
 
 ```
-php composer.phar require --prefer-dist filsh/yii2-oauth2-server "*"
+php composer require --prefer-dist filsh/yii2-oauth2-server "*"
 ```
 
 or add
