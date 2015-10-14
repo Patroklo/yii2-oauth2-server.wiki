@@ -80,8 +80,8 @@ To do so you must create a class implementing the `UserCredentialsInterface` whi
 
 ```php
 return array(
-"user_id"  => USER_ID,    // REQUIRED user_id to be stored with the authorization code or access token
-"scope"    => SCOPE       // OPTIONAL space-separated list of restricted scopes
+    "user_id"  => USER_ID,    // REQUIRED user_id to be stored with the authorization code or access token
+    "scope"    => SCOPE       // OPTIONAL space-separated list of restricted scopes
 );
 ```
 
@@ -90,12 +90,12 @@ Since this granting method also uses a client id and client secret, you can also
 Once all this methods are properly defined you will have to change your OAuth2 configuration definition as it follows:
 
 ```php
-        'oauth2' => [
-            'class' => 'filsh\yii2\oauth2server\Module',
-            'storageMap' => [
-                'user_credentials' =>  '\app\models\MyUserStorage',
-            ],
-        ]
+'oauth2' => [
+   'class' => 'filsh\yii2\oauth2server\Module',
+    'storageMap' => [
+         'user_credentials' =>  '\app\models\MyUserStorage',
+     ],
+]
 ```
 
 Remember that you can have more than one storage map defined at the same time, one for each grant type, so you can have more than one entry in the `storageMap` array.
@@ -113,7 +113,7 @@ To make a token request you must send a POST method call.
 `curl https://api.example.com/oauth2/token -d 'grant_type=password&username=user1&password=pass1&client_id=testclient&client_secret=testpass'`
 
 Or you can pass the body as Json (remember to send `Content-Type:application/json` header) to POST request to `https://api.example.com/oauth2/token` as follows
-```javascript
+```json
 {
     grant_type":"password",
     "username":"admin@api.loc",
@@ -126,5 +126,11 @@ Or you can pass the body as Json (remember to send `Content-Type:application/jso
 A successful token request will return a standard access token:
 
 ```json
-{"access_token":"cf6404bc148f3682bd807fd13bc5da78d7a8a8c1","expires_in":3600,"token_type":"Bearer","scope":null,"refresh_token":"45bd27d720cdac232457e694b7348bbe67c4e00f"}
+{
+    "access_token":"cf6404bc148f3682bd807fd13bc5da78d7a8a8c1",
+    "expires_in":3600,
+    "token_type":"Bearer",
+    "scope":null,
+    "refresh_token":"45bd27d720cdac232457e694b7348bbe67c4e00f"
+}
 ```
