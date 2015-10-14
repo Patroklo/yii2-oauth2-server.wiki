@@ -8,7 +8,7 @@ composer global require "fxp/composer-asset-plugin:~1.0.3"
 Then either run
 
 ```
-php composer require --prefer-dist filsh/yii2-oauth2-server "*"
+composer require --prefer-dist filsh/yii2-oauth2-server "*"
 ```
 
 or add
