@@ -116,8 +116,8 @@ Or you can pass the body as Json (remember to send `Content-Type:application/jso
 ```json
 {
     "grant_type":"password",
-    "username":"admin@api.loc",
-    "password":"123123123",
+    "username":"user1",
+    "password":"pass1",
     "client_id":"testclient",
     "client_secret":"testpass"
 }
